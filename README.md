@@ -8,14 +8,42 @@
 Paste your snort log ICMP packet here (paste all data from a single ping packet).
 
 ```bash 
-sudo u2spewfoo /var/log/snort/snort.log
+Packet
+        sensor id: 0    event id: 78    event second: 1711989503
+        packet second: 1711989503       packet microsecond: 782076
+        linktype: 1     packet_length: 98
+[    0] 12 C0 7B 64 70 75 12 58 ED B7 76 0D 08 00 45 00  ..{dpu.X..v...E.
+[   16] 00 54 83 3B 00 00 40 01 07 FF AC 1F 58 49 82 6C  .T.;..@.....XI.l
+[   32] 68 9A 00 00 3C 00 2E E2 03 44 00 E3 0A 66 00 00  h...<....D...f..
+[   48] 00 00 C0 BD 07 00 00 00 00 00 10 11 12 13 14 15  ................
+[   64] 16 17 18 19 1A 1B 1C 1D 1E 1F 20 21 22 23 24 25  .......... !"#$%
+[   80] 26 27 28 29 2A 2B 2C 2D 2E 2F 30 31 32 33 34 35  &'()*+,-./012345
+[   96] 36 37                                            67
+
+(Event)
+        sensor id: 0    event id: 79    event second: 1711989504        event microsecond: 783772
+        sig id: 1000001 gen id: 1       revision: 1      classification: 0
+        priority: 0     ip source: 130.108.104.154      ip destination: 172.31.88.73
+        src port: 8     dest port: 0    protocol: 1     impact_flag: 0  blocked: 0
+        mpls label: 0   vland id: 0     policy id: 0    appid:
 
 ```
 
 * What does the rule action `alert` do?
+* **ANS:** In Snort, the rule action alert is used to specify that Snort should generate an alert and
+  log the packet details when the conditions of the rule are met. This means that when a packet matching
+  the rule's criteria is detected,in this specific case the rule is ICMP traffic originating from any source
+  IP address and heading to any destination. Whenever this condition is met, it triggers an alert with the
+  message 'ICMP Packet found'. Snort will create an entry in the log file.
 * In this scenario, why might we ***NOT*** want to use the `reject` or `drop` 
   rule actions?  Be sure to understand the scenario by reading task 1 instructions
   and be verbose in your answer!
+* **ANS:** The entire purpose of creating a honeypot is to trap hackers, monitor their activities, record their
+  messages, and observe how they operate so that countermeasures can be created for the real system. Using 'drop' or
+  'reject' won't allow them to connect to the honeypot, which is designed to track their activities. If they are not
+  allowed to connect, firstly, they will realize that the company is aware of them, and secondly, the whole reason for
+  the company undertaking to track hacker activity and create countermeasures against them will be compromised, rendering
+  the entire operation a failure.
 
 ---
 
