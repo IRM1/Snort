@@ -52,12 +52,28 @@ Packet
 List all three of your new rules in `/etc/snort/rules/local.rules` here:
 
 ```bash
-cat /etc/snort/rules/local.rules
+# $Id: local.rules,v 1.11 2004/07/23 20:15:44 bmc Exp $
+# ----------------
+# LOCAL RULES
+# ----------------
+# This file intentionally does not come with signatures.  Put your local
+# additions here.
+
+alert tcp any any -> any any (msg:"Traffic containing gizoogle.net"; content:"gizoogle.net"; sid:1000001; rev:1;)
+
+alert tcp any any -> any any (msg:"Traffic containing lingscars.com"; content:"lingscars.com"; sid:1000002; rev:1;)
+
+alert tcp any any -> any any (msg:"Traffic containing twitter.com"; content:"twitter.com"; sid:1000003; rev:1;)
 
 ```
 
 * What is a zero-day attack?
+* **ANS:** Zero-day attacks exploit software, hardware, or firmware vulnerabilities that have
+  not yet been discovered or made known to the public. These attacks are dangerous because there
+  are no patches or fixes for these kinds of bugs, which can be exploited by attackers, leaving the
+  system highly exposed.
 * Can Snort catch zero-day network attacks?  If not, why not?  If yes, how?
+* **ANS:** 
 * What commands/process did you use to test your rules?  Be verbose!
 * Provide the snort logs for your tests in a separate file `task2.logs`
 
