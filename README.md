@@ -73,8 +73,31 @@ alert tcp any any -> any any (msg:"Traffic containing twitter.com"; content:"twi
   are no patches or fixes for these kinds of bugs, which can be exploited by attackers, leaving the
   system highly exposed.
 * Can Snort catch zero-day network attacks?  If not, why not?  If yes, how?
-* **ANS:** 
+* **ANS:** The function of Snort is to record and analyze the packets going in and out. Zero-day attacks
+  are those which have not yet been discovered, which means that there will be no defined malicious activity
+  regarding that attack and it will not be added to the Snort database. As a result, it won't be able to detect
+  the activity. However, as I mentioned before, the function is to analyze the packets. So, if it is programmed
+  to flag any suspicious activity and it does flag some suspicious activity, you could manually analyze the activity
+  and catch the attack with the help of Snort. But the drawback to this is that it will also sometimes flag purely
+  legitimate activity.
 * What commands/process did you use to test your rules?  Be verbose!
+* **ANS:** The first step is to write the rules you want to add to Snort and then add them to the Snort file,
+  which is by default named local.rules, from where Snort reads the rules.
+
+  Then, you will restart Snort by using this command: `sudo service snort restart`. Once you run this command,
+  Snort will be resetting, meaning it's implementing those rules which you added in the local.rules file.
+
+  After this, you have to create network traffic that matches the rule you implemented. For example, for this
+  rule `alert tcp any any -> any any (msg:"Traffic containing twitter.com"; content:"twitter.com"; sid:1000003; rev:1;)`,
+  you have to create traffic that will correspond to the website twitter.com. You could do this by running this command
+  `curl twitter.com`.
+
+  After running this command, then you can read from the file named snort.log, which will be stored in /var/log/snort,
+  and you can simply use this command to read the file `cat /var/log/snort/snort.log`. In the output, you will look for
+  the SID id corresponding to your rule, which in this case will be 1000003. If you find that, this means that Snort was
+  successfully able to read the packets from this website and recorded them in this file, and further, you can analyze
+  all the data corresponding to this entry in the log file.
+
 * Provide the snort logs for your tests in a separate file `task2.logs`
 
 ---
