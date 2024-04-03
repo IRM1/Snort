@@ -107,10 +107,48 @@ alert tcp any any -> any any (msg:"Traffic containing twitter.com"; content:"twi
 * What rule did you choose?
 
 ```bash
-
+alert tcp $EXTERNAL_NET any -> $HTTP_SERVERS $HTTP_PORTS (msg:"COMMUNITY SQL-INJECTION Diesel Joke Script Sql Injection attempt"; flow:to_server,established; uricontent:"/category.php"; nocase; uricontent:"id="; uricontent:"union"; nocase; uricontent:"select"; nocase; uricontent:"admin"; nocase; reference:bugtraq,18760; classtype:web-application-attack; sid:100000691; rev:2;)
 ```
 
 * Describe the rule in detail (I purposely left formatting help out, be creative and make good use of markdown)!
+ 
+ **Rule Breakdown:**
+
+ **alert:**Generates an alert when the conditions of this rule are met.
+
+ **tcp:**Specifies that this rule applies to TCP traffic, which is the
+  main protocol for HTTPS traffic as well.
+
+ **$EXTERNAL_NET any -> $HTTP_SERVERS $HTTP_PORTS**Describes the traffic flow.
+ In this case, $EXTERNAL_NET refers to all traffic coming from external networks
+ from any port to the HTTP servers, which is represented by $HTTP_SERVERS, to HTTP
+ ports represented by $HTTP_PORTS.
+
+ **msg:"COMMUNITY SQL-INJECTION Diesel Joke Script SQL Injection attempt"**Is the message
+ that will be displayed when this rule is triggered.
+
+ **flow:to_server,established;**Ensures that the rule only targets sessions whose connection
+ is established.
+
+ **uricontent:"id="; uricontent:"union"; uricontent:"select"; uricontent:"admin"; nocase**;In my
+ opinion, is the main aspect of this rule because it decides which traffic to notice.
+ In this case, all the traffic containing strings like "union", "select", "admin" will be
+ monitored.
+
+ **classtype:web-application-attack**Tells us which type of attack this is, which helps in
+ organizing and naming the rules.
+
+ **sid:100000691; rev:2;**Is the ID for the rule, with "rev" indicating how many times this
+  rule has been revised; in this case, it has been revised twice.
+
 * Describe what the rule is intended to detect and why someone might want this rule active.
 
-
+* **ANS:** The intention behind this rule is to identify attempts at exploiting a 
+  vulnerability related to SQL Injection found in a script known as "Diesel Joke,". The exploit
+  involves attackers manipulating the 'id' parameter with SQL commands like 'union' and 'select'
+  to gain unauthorized access or alter database  contents, including attempts to retrieve admin
+  details.
+  
+  This rule should be active because you would want to know if someone is trying to access the
+  data or gain control over your SQL server using these commands. If someone is attempting this,
+  you could try to stop it or take timely action, which can reduce the damage done.
