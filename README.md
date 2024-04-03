@@ -112,33 +112,33 @@ alert tcp $EXTERNAL_NET any -> $HTTP_SERVERS $HTTP_PORTS (msg:"COMMUNITY SQL-INJ
 
 * Describe the rule in detail (I purposely left formatting help out, be creative and make good use of markdown)!
  
- **Rule Breakdown:**
+* **Rule Breakdown:**
 
- **alert:**Generates an alert when the conditions of this rule are met.
+* **alert:** Generates an alert when the conditions of this rule are met.
 
- **tcp:**Specifies that this rule applies to TCP traffic, which is the
+* **tcp:** Specifies that this rule applies to TCP traffic, which is the
   main protocol for HTTPS traffic as well.
 
- **$EXTERNAL_NET any -> $HTTP_SERVERS $HTTP_PORTS**Describes the traffic flow.
- In this case, $EXTERNAL_NET refers to all traffic coming from external networks
- from any port to the HTTP servers, which is represented by $HTTP_SERVERS, to HTTP
- ports represented by $HTTP_PORTS.
+* **$EXTERNAL_NET any -> $HTTP_SERVERS $HTTP_PORTS:** Describes the traffic flow.
+  In this case, $EXTERNAL_NET refers to all traffic coming from external networks
+  from any port to the HTTP servers, which is represented by $HTTP_SERVERS, to HTTP
+  ports represented by $HTTP_PORTS.
 
- **msg:"COMMUNITY SQL-INJECTION Diesel Joke Script SQL Injection attempt"**Is the message
- that will be displayed when this rule is triggered.
+* **msg:"COMMUNITY SQL-INJECTION Diesel Joke Script SQL Injection attempt:"** Is the message
+  that will be displayed when this rule is triggered.
 
- **flow:to_server,established;**Ensures that the rule only targets sessions whose connection
- is established.
+* **flow:to_server,established;:** Ensures that the rule only targets sessions whose connection
+  is established.
 
- **uricontent:"id="; uricontent:"union"; uricontent:"select"; uricontent:"admin"; nocase**;In my
- opinion, is the main aspect of this rule because it decides which traffic to notice.
- In this case, all the traffic containing strings like "union", "select", "admin" will be
- monitored.
+* **uricontent:"id="; uricontent:"union"; uricontent:"select"; uricontent:"admin"; nocase**;: In
+  my opinion, is the main aspect of this rule because it decides which traffic to notice.
+  In this case, all the traffic containing strings like "union", "select", "admin" will be
+  monitored.
 
- **classtype:web-application-attack**Tells us which type of attack this is, which helps in
- organizing and naming the rules.
+* **classtype:web-application-attack:** Tells us which type of attack this is, which helps in
+  organizing and naming the rules.
 
- **sid:100000691; rev:2;**Is the ID for the rule, with "rev" indicating how many times this
+* **sid:100000691; rev:2;:** Is the ID for the rule, with "rev" indicating how many times this
   rule has been revised; in this case, it has been revised twice.
 
 * Describe what the rule is intended to detect and why someone might want this rule active.
